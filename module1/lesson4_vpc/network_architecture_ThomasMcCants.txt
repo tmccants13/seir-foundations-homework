@@ -1,1 +1,26 @@
 NETWORK ARCHITECTURE — Thomas McCants
+Designed for region: us-east-1
+Availability Zones: us-east-1a, us-east-1b, us-east-1c
+
+VPC
+  Name: balerica-vpc
+  CIDR: 10.195.0.0/16
+
+Public Subnet
+  A: 10.195.1.0/24
+  B: 10.195.2.0/24
+  C: 10.195.3.0/24
+
+Private Subnet 1
+  A: 10.195.11.0/24
+  B: 10.195.12.0/24
+  C: 10.195.13.0/24
+
+Private Subnet 2
+  A: 10.195.21.0/24
+  B: 10.195.22.0/24
+  C: 10.195.23.0/24
+
+WHY I DESIGNED IT THIS WAY
+
+I designed the VPC using the 10.195.0.0/16 private address range, which provides enough address space for the current network and future growth. The /16 prefix identifies the network portion of the VPC address and leaves 16 bits for addresses within it. Each subnet uses a /24 prefix, providing 256 total addresses, of which 251 are assignable to AWS resources. The public subnets use the third-octet numbers 1, 2, and 3, while the two private tiers use 11–13 and 21–23. This addressing pattern makes it possible to identify both the subnet tier and Availability Zone from the IP address. Distributing the subnets across three Availability Zones also supports availability if one zone experiences an outage.
